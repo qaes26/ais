@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>ملخص نظم المعلومات المحاسبية - قيس</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg-color: #f5f5f7;
+      --bg-alt: #ffffff;
+      --text-color: #222;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --border-color: #e5e7eb;
+      --shadow-soft: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    body.dark {
+      --bg-color: #0f172a;
+      --bg-alt: #020617;
+      --text-color: #e5e7eb;
+      --accent: #38bdf8;
+      --accent-soft: #082f49;
+      --border-color: #1e293b;
+      --shadow-soft: 0 10px 30px rgba(15,23,42,0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #e0f2fe 0, var(--bg-color) 50%);
+      color: var(--text-color);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: rgba(15,23,42,0.9);
+      color: #e5e7eb;
+      padding: 1.5rem 1rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 2px solid #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      background: radial-gradient(circle at top, #38bdf8, #0f172a);
+      box-shadow: 0 0 10px rgba(56,189,248,0.5);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.9rem;
+    }
+
+    .brand-text span:first-child {
+      font-weight: 600;
+    }
+    .brand-text span:last-child {
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    .nav-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+      margin-bottom: 0.4rem;
+    }
+
+    .nav-section {
+      margin-bottom: 1rem;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.25rem;
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: inherit;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      background: rgba(15,23,42,0.7);
+      border-color: rgba(148,163,184,0.6);
+    }
+
+    .nav-link span {
+      font-size: 0.78rem;
+      opacity: 0.75;
+      margin-right: 0.25rem;
+    }
+
+    /* Main layout */
+    .main {
+      flex: 1;
+      padding: 1.5rem;
+      max-width: 1000px;
+      margin-inline: auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .page-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .page-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      padding: 0.2rem 0.7rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      border: 1px solid rgba(37,99,235,0.15);
+    }
+
+    .theme-toggle {
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(255,255,255,0.7);
+      padding: 0.4rem 0.9rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    body.dark .theme-toggle {
+      background: rgba(15,23,42,0.9);
+    }
+
+    /* Cards / Sections */
+    section {
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-alt);
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.35rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-top: 0;
+      margin-bottom: 0.3rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-top: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .card h4 {
+      font-size: 0.92rem;
+      margin-top: 0.8rem;
+      margin-bottom: 0.15rem;
+    }
+
+    p {
+      margin: 0.35rem 0;
+      line-height: 1.7;
+      font-size: 0.9rem;
+    }
+
+    ul {
+      margin: 0.35rem 0 0.35rem 1rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    ul li {
+      position: relative;
+      padding-right: 0.85rem;
+      margin-bottom: 0.2rem;
+      font-size: 0.88rem;
+    }
+
+    ul li::before {
+      content: "•";
+      position: absolute;
+      right: 0;
+      top: 0;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.78rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .footer-note {
+      font-size: 0.78rem;
+      opacity: 0.7;
+      margin-top: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+      }
+      .nav-section {
+        display: flex;
+        gap: 0.3rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .nav-link {
+        font-size: 0.8rem;
+      }
+      .main {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">QG</div>
+      <div class="brand-text">
+        <span>قيس طلال الجازي</span>
+        <span>ملخص نظم المعلومات المحاسبية</span>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">الفصل الأول</div>
+      <button class="nav-link" data-target="sys-concept">مفهوم النظام والخصائص</button>
+      <button class="nav-link" data-target="data-info">البيانات والمعلومات</button>
+      <button class="nav-link" data-target="is-general">نظم المعلومات وأهميتها</button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">الفصل الثاني</div>
+      <button class="nav-link" data-target="acc-basics">مفهوم وأهداف المحاسبة</button>
+      <button class="nav-link" data-target="users">الأطراف المستفيدة</button>
+      <button class="nav-link" data-target="principles">المبادئ المحاسبية</button>
+      <button class="nav-link" data-target="framework">الإطار المفاهيمي</button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-title">الفصل الثالث</div>
+      <button class="nav-link" data-target="ais-concept">
+        AIS
+        <span>المفهوم والوظائف</span>
+      </button>
+      <button class="nav-link" data-target="ais-it">
+        AIS &amp; IT
+        <span>التكنولوجيا</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="top-bar">
+      <div>
+        <div class="page-title">ملخص مادة نظم المعلومات المحاسبية</div>
+        <div class="page-subtitle">
+          من بداية الملف حتى فقرة <strong>نظم المعلومات المحاسبية وتكنولوجيا المعلومات</strong>.
+        </div>
+        <div class="badge">مراجعة سريعة قبل الامتحان 📚</div>
+      </div>
+      <button class="theme-toggle" id="themeToggle">
+        🌓
+        <span>تبديل الثيم</span>
+      </button>
+    </div>
+
+    <!-- الفصل الأول -->
+    <section id="sys-concept">
+      <div class="card">
+        <h2>الفصل الأول: الإطار النظري لنظم المعلومات</h2>
+        <h3>1. مفهوم النظام وخصائصه</h3>
+        <p>
+          النظام هو مجموعة أجزاء مترابطة تعمل معًا لتحقيق هدف معين. المنشأة التجارية، الجامعة، وحتى الإنسان
+          نفسه يمكن النظر لهم كنظام له مدخلات ومخرجات وبيئة محيطة.
+        </p>
+        <h4>أهم خصائص النظام:</h4>
+        <ul>
+          <li><strong>العناصر:</strong> موارد بشرية، مادية، وبرمجية تشكّل الهيكل البنائي للنظام.</li>
+          <li><strong>الهدف:</strong> سبب وجود النظام، وغالبًا يُعبّر عنه بشكل كمي وخلال فترة زمنية.</li>
+          <li><strong>البيئة المحيطة:</strong> النظام يستقبل مدخلات من البيئة ويؤثر فيها من خلال المخرجات.</li>
+          <li><strong>الضوابط:</strong> أدوات رقابية تمنع الأخطاء وتحافظ على كفاءة النظام (مثل الرقابة الداخلية).</li>
+          <li><strong>النظم الفرعية والهرمية:</strong> النظام الكبير يُقسّم إلى نظم فرعية مترابطة داخل هيكل هرمي.</li>
+        </ul>
+
+        <h4>أنواع النظم بإيجاز:</h4>
+        <div class="pill-row">
+          <span class="pill">نظم طبيعية / نظم صناعية</span>
+          <span class="pill">نظم مفتوحة / مغلقة</span>
+          <span class="pill">نظم بسيطة / معقدة</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="data-info">
+      <div class="card">
+        <h3>2. البيانات والمعلومات ودورة المعالجة</h3>
+        <h4>البيانات</h4>
+        <p>
+          البيانات هي حقائق خام (أرقام، نصوص، صور، أصوات) لا تصلح مباشرة لاتخاذ قرار، لكنها تمثل المادة الخام
+          لإنتاج المعلومات.
+        </p>
+
+        <h4>دورة معالجة البيانات</h4>
+        <ul>
+          <li>تسجيل الأحداث في مستندات وسجلات أولية.</li>
+          <li>فحص ومراجعة البيانات للتأكد من صحتها.</li>
+          <li>فرز وتصنيف وتجميع في مجموعات متجانسة.</li>
+          <li>تلخيص واستخراج مؤشرات مهمة.</li>
+          <li>تخزين ثم استرجاع البيانات عند الحاجة.</li>
+        </ul>
+
+        <h4>المعلومات</h4>
+        <p>
+          المعلومات هي بيانات تم تنظيمها ومعالجتها بحيث تصبح ذات معنى، صالحة لقرار معين، في وقت معين، ومن قبل
+          مستخدم معين. كلما كانت المعلومات أنسب وأدق وأسرع، تحسّنت جودة القرار.
+        </p>
+
+        <h4>خصائص المعلومة الجيدة</h4>
+        <div class="pill-row">
+          <span class="pill">ملاءمة</span>
+          <span class="pill">موثوقية</span>
+          <span class="pill">كاملة</span>
+          <span class="pill">موقوتة</span>
+          <span class="pill">قابلة للفهم</span>
+          <span class="pill">قابلة للتحقق</span>
+          <span class="pill">سهلة الوصول</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="is-general">
+      <div class="card">
+        <h3>3. نظم المعلومات وأهميتها</h3>
+        <h4>تعريف نظام المعلومات</h4>
+        <p>
+          نظام المعلومات هو مجموعة عناصر بشرية ومادية وبرمجية وإجراءات تقوم بجمع البيانات، ثم معالجتها وتخزينها،
+          وإيصال المعلومات المفيدة للجهات المستفيدة في الوقت والمكان المناسبين.
+        </p>
+
+        <h4>أركان نظام المعلومات</h4>
+        <ul>
+          <li><strong>العناصر:</strong> أجهزة، برامج، بيانات، أفراد.</li>
+          <li><strong>الأنشطة:</strong> إدخال، معالجة، إخراج، اتصالات.</li>
+          <li><strong>الأهداف:</strong> دعم الأنشطة اليومية، اتخاذ القرارات، وتقييم الأداء.</li>
+        </ul>
+
+        <h4>أهمية نظم المعلومات للمؤسسات</h4>
+        <ul>
+          <li>التعامل مع النمو في حجم العمليات والموظفين والعملاء.</li>
+          <li>تسهيل الاتصال بين المستويات الإدارية المختلفة.</li>
+          <li>خدمة أهداف متعددة: ربح، جودة، رضا عملاء، مسؤولية اجتماعية.</li>
+          <li>متابعة التغيرات في البيئة الاقتصادية والسياسية والتقنية.</li>
+          <li>استغلال التطور التكنولوجي في تخزين ومعالجة كميات ضخمة من البيانات.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- الفصل الثاني -->
+    <section id="acc-basics">
+      <div class="card">
+        <h2>الفصل الثاني: المحاسبة كنظام للمعلومات</h2>
+        <h3>1. مفهوم وأهداف المحاسبة</h3>
+        <p>
+          المحاسبة هي نظام معلومات مالي يهدف إلى تسجيل وقياس الأحداث ذات الأثر المالي على المنشأة، ثم تقديمها
+          في شكل قوائم وتقارير مالية مفهومة للمستفيدين.
+        </p>
+        <h4>أهداف المحاسبة</h4>
+        <ul>
+          <li>تحديد نتيجة الأعمال (ربح أو خسارة) لفترة زمنية معينة.</li>
+          <li>إظهار المركز المالي في نهاية الفترة (الأصول والالتزامات وحقوق الملكية).</li>
+          <li>قياس صافي التدفقات النقدية.</li>
+          <li>توثيق العمليات المالية في سجلات منظمة يمكن الرجوع لها.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="users">
+      <div class="card">
+        <h3>2. الأطراف المستفيدة من المعلومات المحاسبية</h3>
+        <ul>
+          <li><strong>الإدارة:</strong> التخطيط، الرقابة، تقييم الأداء.</li>
+          <li><strong>العاملون:</strong> متابعة استقرار المنشأة وقدرتها على دفع الرواتب.</li>
+          <li><strong>مالكو المنشأة:</strong> الحكم على جدوى الاستثمار واستمراريته.</li>
+          <li><strong>الدائنون والبنوك:</strong> تقييم قدرة المنشأة على سداد التزاماتها.</li>
+          <li><strong>المستثمرون:</strong> اتخاذ قرارات شراء أو بيع أو احتفاظ بالأسهم.</li>
+          <li><strong>الجهات الحكومية:</strong> الضرائب، الرقابة، الإحصاءات الرسمية.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="principles">
+      <div class="card">
+        <h3>3. أهم المبادئ المحاسبية المتعارف عليها (GAAP)</h3>
+        <ul>
+          <li><strong>الوحدة المحاسبية:</strong> المنشأة منفصلة عن مالكها.</li>
+          <li><strong>الاستمرارية:</strong> المنشأة مستمرة في العمل مستقبلاً.</li>
+          <li><strong>الوحدة النقدية:</strong> القياس يتم بوحدة نقدية ثابتة نسبيًا.</li>
+          <li><strong>التكلفة التاريخية:</strong> تسجيل العمليات بالقيمة الفعلية وقت حدوثها.</li>
+          <li><strong>الفترة المحاسبية:</strong> تقسيم حياة المنشأة لفترات (سنة مالية غالباً).</li>
+          <li><strong>المقابلة:</strong> تحميل إيرادات الفترة بكل المصروفات التي ساهمت في تحقيقها.</li>
+          <li><strong>الاعتراف بالإيراد:</strong> عند تحقق عملية البيع أو تقديم الخدمة.</li>
+          <li><strong>الثبات:</strong> الثبات في السياسات المحاسبية مع الإفصاح عند التغيير.</li>
+          <li><strong>الحيطة والحذر:</strong> أخذ الخسائر المتوقعة في الحسبان وعدم تضخيم الأرباح.</li>
+          <li><strong>الإفصاح:</strong> عرض القوائم المالية بشفافية كاملة.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="framework">
+      <div class="card">
+        <h3>4. الإطار المفاهيمي للنظام المحاسبي</h3>
+        <h4>مصطلحات أساسية</h4>
+        <ul>
+          <li><strong>القيد المزدوج:</strong> كل عملية لها طرف مدين وطرف دائن متساويان.</li>
+          <li><strong>دفتر اليومية:</strong> تسجيل العمليات حسب التسلسل الزمني.</li>
+          <li><strong>دفتر الأستاذ:</strong> تجميع أرصدة كل حساب.</li>
+          <li><strong>ميزان المراجعة:</strong> قائمة بالأرصدة للتأكد من تساوي المدين والدائن.</li>
+          <li><strong>القوائم المالية:</strong> المركز المالي، الدخل، التدفقات النقدية، التغير في حقوق الملكية.</li>
+          <li><strong>المعادلة المحاسبية:</strong> الأصول = الالتزامات + حقوق الملكية.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- الفصل الثالث: AIS -->
+    <section id="ais-concept">
+      <div class="card">
+        <h2>الفصل الثالث: نظرة عامة على نظم المعلومات المحاسبية (AIS)</h2>
+        <h3>1. مفهوم AIS ومكوناته</h3>
+        <p>
+          نظام المعلومات المحاسبية هو نظام معلومات متخصص في جمع ومعالجة وتخزين وعرض البيانات المالية، بهدف
+          إنتاج معلومات محاسبية مفيدة للإدارة والمستثمرين وغيرهم.
+        </p>
+
+        <h4>المكونات الرئيسية لـ AIS</h4>
+        <ul>
+          <li>الناس: المحاسبون، المدراء، محللو النظم، المراجعون.</li>
+          <li>البيانات: كل ما يتعلق بالعمليات المالية (مبيعات، مشتريات، رواتب...).</li>
+          <li>الإجراءات والتعليمات: السياسات المحاسبية وطرق التسجيل والموافقة.</li>
+          <li>البرمجيات: برامج المحاسبة وقواعد البيانات وأنظمة ERP.</li>
+          <li>الأجهزة: الحواسيب، الخوادم، الماسحات، الطابعات.</li>
+          <li>الاتصالات: الشبكات الداخلية والإنترنت ونقاط البيع.</li>
+        </ul>
+
+        <h3>2. وظائف AIS ولماذا ندرسه؟</h3>
+        <ul>
+          <li>جمع البيانات عن العمليات المالية والتحقق من صحتها.</li>
+          <li>معالجة البيانات (ترحيل، تبويب، تسوية، تلخيص).</li>
+          <li>تخزين البيانات في سجلات وقواعد بيانات آمنة.</li>
+          <li>إنتاج تقارير مالية وإدارية في الأوقات المطلوبة.</li>
+          <li>دعم القرارات الإدارية القصيرة والطويلة الأجل.</li>
+        </ul>
+
+        <p>
+          دراسة AIS ضرورية لكل محاسب وإداري، لأنه يربط بين الجانب المحاسبي التقليدي وبين تكنولوجيا قواعد
+          البيانات والأنظمة المحوسبة الحديثة.
+        </p>
+      </div>
+    </section>
+
+    <section id="ais-it">
+      <div class="card">
+        <h3>3. نظم المعلومات المحاسبية وتكنولوجيا المعلومات</h3>
+        <p>
+          تكنولوجيا المعلومات (IT) تمثل البنية التقنية التي يعتمد عليها نظام المعلومات المحاسبي: أجهزة، برمجيات،
+          قواعد بيانات، شبكات، وأدوات اتصال. عند دمج AIS مع IT يتحول النظام من دفاتر يدوية إلى نظام إلكتروني
+          متكامل.
+        </p>
+
+        <h4>أهم آثار دمج AIS مع IT</h4>
+        <ul>
+          <li>سرعة عالية في إدخال ومعالجة واسترجاع البيانات المحاسبية.</li>
+          <li>إمكانية الحصول على تقارير لحظية (Real-time) بدلاً من انتظار نهاية الفترة.</li>
+          <li>تعزيز الرقابة الداخلية من خلال صلاحيات المستخدمين وتتبع العمليات.</li>
+          <li>سهولة الربط بين الفروع والمخازن عبر الشبكات وقواعد البيانات المركزية.</li>
+          <li>الاندماج مع التجارة الإلكترونية، البنوك الإلكترونية، وأنظمة نقاط البيع.</li>
+        </ul>
+
+        <p class="footer-note">
+          إلى هنا ينتهي تلخيص الجزء المطلوب من المادة (حتى فقرة: نظم المعلومات المحاسبية وتكنولوجيا المعلومات).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Smooth scroll to section when clicking sidebar buttons
+    document.querySelectorAll(".nav-link").forEach(function(btn) {
+      btn.addEventListener("click", function () {
+        var targetId = btn.getAttribute("data-target");
+        var section = document.getElementById(targetId);
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // Theme toggle (light / dark)
+    var toggle = document.getElementById("themeToggle");
+    toggle.addEventListener("click", function () {
+      document.body.classList.toggle("dark");
+      // حفظ الاختيار في localStorage
+      if (document.body.classList.contains("dark")) {
+        localStorage.setItem("ais-theme", "dark");
+      } else {
+        localStorage.setItem("ais-theme", "light");
+      }
+    });
+
+    // تحميل الثيم المحفوظ
+    (function () {
+      var saved = localStorage.getItem("ais-theme");
+      if (saved === "dark") {
+        document.body.classList.add("dark");
+      }
+    })();
+  </script>
+</body>
+</html>
